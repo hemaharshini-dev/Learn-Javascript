@@ -8,3 +8,6 @@ document.getElementById("demo").innerHTML = "Hello JavaScript";
 
 srcChange.html
 Changes source attribute of an image
+
+styleChange.html
+Used to change style of html element: size, display to none and vice versa

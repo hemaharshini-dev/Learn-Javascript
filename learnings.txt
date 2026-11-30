@@ -6,8 +6,35 @@ getEleById.html
 "finds" an HTML element (with id="demo"), and changes the element content (innerHTML) to "Hello JavaScript":
 document.getElementById("demo").innerHTML = "Hello JavaScript";
 
+second.html
+Here:html and js are in seperate files and js is called in html file.
+
+Placing scripts in external files has some advantages:
+
+It separates HTML and code
+It makes HTML and JavaScript easier to read and maintain
+Cached JavaScript files can speed up page loads
+
+An external script can be referenced in 3 different ways:
+
+With a full URL (a full web address)
+With a file path (like /js/)
+Without any path
+
+second1.html
+Here instead of new js file and calling it again, in script, the js is defined
+
 srcChange.html
 Changes source attribute of an image
 
 styleChange.html
 Used to change style of html element: size, display to none and vice versa
+
+A JavaScript function is a block of JavaScript code, that can be executed when "called" for.
+
+For example, a function can be called when an event occurs, like when the user clicks a button.
+
+You can place any number of scripts in an HTML document.
+
+Scripts can be placed in the <body>, or in the <head> section of an HTML page, or in both.
+

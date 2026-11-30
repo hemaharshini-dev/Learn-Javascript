@@ -1,0 +1,10 @@
+JS: Manipulates and validates data on web
+
+One of many JavaScript HTML methods is getElementById()
+
+getEleById.html
+"finds" an HTML element (with id="demo"), and changes the element content (innerHTML) to "Hello JavaScript":
+document.getElementById("demo").innerHTML = "Hello JavaScript";
+
+srcChange.html
+Changes source attribute of an image

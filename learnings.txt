@@ -38,3 +38,665 @@ You can place any number of scripts in an HTML document.
 
 Scripts can be placed in the <body>, or in the <head> section of an HTML page, or in both.
 
+JS Display types:
+1)innerHTML
+2)innerText
+3)window.alert()
+4)console.log()
+5)document.write() - if triggered after loading the page: the existing html disappears.
+
+
+JavaScript Identifiers
+An identifier is the name you give to a variable.
+
+Rules for identifiers:
+
+Must start with a letter, _, or $
+Can contain digits after the first character
+Cannot be a reserved keyword (let, const, if, etc.)
+Are case-sensitive
+
+Hyphens aren't used in JS. 
+
+
+To join two words:
+Underscore:
+first_name, last_name, master_card, inter_city.
+
+Upper Camel Case (Pascal Case):
+FirstName, LastName, MasterCard, InterCity.
+
+Lower Camel Case:
+firstName, lastName, masterCard, interCity.
+
+JavaScript programmers tend to use lower camel case.
+
+Line breaking way:
+document.getElementById("demo").innerHTML =
+"Hello Dolly!";
+
+
+Multiline comments:/*    */
+
+
+------------------------------------------------------------------ 
+avoid using var as it is function scoped and can be redeclared and updated. Use let and
+const instead.
+
+var has global scope
+{
+  var x = 2;
+}
+// x CAN be used here
+------------------------------------------------------------------ 
+var name="Alice"; var name = "Bob"; // no error, silently overwrites console.log(name);
+// Bob
+-----------------------------------------------------------------------------------------
+if (true) { var score = 100; } console.log(score); // 100 — leaked out!
+-----------------------------------------------------------------------------------------
+console.log(age); // undefined (no error!) Hoisting: variable declarations are
+moved to the top of their scope var age = 25;
+-----------------------------------------------------------------------------------------
+for (var i = 0; i < 3; i++) {} console.log(i); // 3 — leaked out!
+-----------------------------------------------------------------------------------------
+function test() { var x = 10; } test(); console.log(x); // ReferenceError: x is
+not defined
+-----------------------------------------------------------------------------------------
+let person = "John Doe", carName = "Volvo", price = 200; can be split to
+multiple lines too.
+-----------------------------------------------------------------------------------------
+The let keyword was introduced in ES6 (2015). 
+Variables declared with let,const have Block Scope{}.
+Variables declared with let must be Declared before use.
+Variables declared with let cannot be Redeclared in the same scope.
+-----------------------------------------------------------------------------------------
+The variables var,let,const have function scope.
+-----------------------------------------------------------------------------------------
+
+with var you can use a variable before declaring:
+<!DOCTYPE html>
+<html>
+<body>
+<p id="demo"></p>
+
+<script>
+carName = "Volvo";
+document.getElementById("demo").innerHTML = carName;
+var carName;
+</script>
+
+</body>
+</html>
+
+can't use let like that : it throws Reference error.
+
+const variables must be declared with a value
+
+Use const when you declare:
+
+A new Array
+A new Object
+A new Function
+A new RegExp
+
+But you CAN:
+
+Change the elements of constant array
+Change the properties of constant object
+
+It defines a constant reference to a value
+
+// Create an Array:
+const cars = ["Saab", "Volvo", "BMW"];
+
+// Change an element:
+cars[0] = "Toyota";
+
+// Add an element:
+cars.push("Audi");
+
+// Display the Array:
+document.getElementById("demo").innerHTML = cars; 
+
+But cannot reassign a array, object
+const cars = ["Saab", "Volvo", "BMW"];
+cars = ["Toyota", "Volvo", "Audi"];    // ERROR
+
+// You can create a const object:
+const car = {type:"Fiat", model:"500", color:"white"};
+
+// You can change a property:
+car.color = "red";
+
+// You can add a property:
+car.owner = "Johnson";
+
+
+Datatypes in JS:(8)
+String, Number,Bigint(for large integer),boolean. object(collection of key-value pairs of data),
+undefined(primitive variable with no assigned value),null(primitive value showing object absence),Symbol(unique and primitive identifier)
+
+
+// String
+let color = "Yellow";
+
+// Number
+let length = 16;
+let weight = 7.5;
+
+// BigInt
+let x = 1234567890123456789012345n;
+let y = BigInt("1234567890123456789012345");
+
+// Boolean
+let x = true;
+
+// Object
+const person = {firstName:"John", lastName:"Doe"};
+
+// Array object
+const cars = ["Saab", "Volvo", "BMW"];
+
+// Date object
+const date = new Date("2022-03-25");
+
+// Undefined
+let x;
+
+// Null
+let x = null;
+
+// Symbol
+const x = Symbol();
+
+Exponential/scientific notation:
+let y = 123e5;    // 12300000
+let z = 123e-5;   // 0.00123
+
+let y = "5" + 5;
+//output: 55
+
+Conditional operators can be used on both numbers and strings.
+
+== Equal to
+let x = 5;
+console.log(x == 5);     // true
+console.log(x == "5");   // true
+console.log(x == "10");  // false
+
+JavaScript converts the string "5" into a number before comparing.
+
+=== Strictly equal to
+let x = 5;
+console.log(x === 5);    // true
+console.log(x === "5");  // false
+checks both value and datatype
+
+Follow operator precedance on multiple operators presence.
+
+let x = true;
+x &&= 10;
+console.log(x);     // 10
+
+x && (x=10);   -     x&&=10
+
+let x = false;
+x &&= 10;
+console.log(x);     // false
+
+let x = false;
+x ||= 10;
+console.log(x);     // 10
+
+let x = 20;
+x ||= 10;
+console.log(x);    // 20 is truthy hence no assignment happens, output is 20
+
+Nullish Coalescing assignment
+x ??= 10;    ==>    x ?? (x = 10);
+
+let x = null;
+x ??= 10;
+console.log(x);
+
+Step-by-step execution:
+1. let x = null; → Initially, the value is null.
+2. x ??= 10; → JavaScript checks whether x is null or undefined.
+3. Since x is null, it assigns 10.
+4. console.log(x) prints 10.
+
+assignment only when variable is null
+
+let x = 0;      //not null
+x ??= 10;
+console.log(x);  // outputs 0
+
+
+Falsy values: 
+false, 0,-0,null,undefined,NaN,"",'',
+
+Truthy values:
+"0","false",[],{}
+
+Spread operator ...
+let text = "12345";
+console.log(...text);   //1 2 3 4 5
+let min = Math.min(...text);
+console.log(min);   // 1
+
+
+Comparision of sreings is lexographical:
+let text1 = "20";
+let text2 = "5";
+let result = text1 < text2;
+console.log(result);  //true
+as 2<5
+
+comparision of number and string:
+let num = 2
+let string = "John"
+let result = num < string   //tries converting string to number that results to NaN
+console.log(result)   // 2<NaN  ->false
+
+let n = 2
+let s = "12"
+let r = n<s // converts s to number -> 2<12 true
+
+
+let date = new Date().getDay();   // gives day as number format: example: Sunday-0
+
+switch (new Date().getDay()) {
+  case 4:
+  case 5:
+    text = "Soon it is Weekend";
+    break;
+  case 0:
+  case 6:
+    text = "It is Weekend";
+    break;
+  default:
+    text = "Looking forward to the Weekend";
+}
+
+different switch cases can use same code.
+
+
+Switching Details
+If multiple cases match a case value, the first case is selected.
+If no matching cases are found, the program continues to the default label.
+If no default label is found, the program continues to the statement(s) after the switch.
+Switch uses strict comparision.
+
+Loops:
+for...in
+let person = {
+    name: "Harshini",
+    age: 22,
+    city: "Hyderabad"
+};
+for (let x in person) {
+    console.log(x);    //for...in deals with keys
+}
+
+Output:
+name
+age
+city
+
+for (let x in person) {
+    console.log(person[x]);
+}
+Output:
+Harshini
+22
+Hyderabad
+
+
+for...of
+let cars = ["BMW", "Audi", "Benz"];
+for (let x of cars) {
+    console.log(x);
+}
+
+Output:
+BMW
+Audi
+Benz
+
+let name = "Hello";
+for (let x of name) {
+    console.log(x);
+}
+
+Output:
+H
+e
+l
+l
+o
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+// for...in
+for (let x in fruits) {
+    console.log(x);
+}
+
+// for...of
+for (let x of fruits) {
+    console.log(x);
+}
+
+// for...in
+0
+1
+2
+
+// for...of
+Apple
+Banana
+Mango
+
+
+Boolean(10>9)  or (10>9) gives boolean value
+
+But booleans can also be defined as objects with the keyword new:
+let y = new Boolean(false);
+
+Do not create Boolean objects.
+The new keyword complicates the code and slows down execution speed.
+Boolean objects can produce unexpected results:
+
+In JavaScript, when you compare two different objects using == or ===, the result is always false, even if they contain exactly the same properties and values.
+This is because JavaScript compares object references (memory locations), not their contents.
+
+let person1 = {
+    name: "Harshini",
+    age: 22
+};
+
+let person2 = {
+    name: "Harshini",
+    age: 22
+};
+
+let person3 = person2;
+
+console.log(person1 == person2);  //false
+console.log(person1 === person2); //false
+console.log(person2 == person3);   //true
+console.log(person2 === person3);  //true
+
+
+The Nullish Coalescing Operator (??)
+The ?? operator returns the right operand when the left operand is nullish (null or undefined), otherwise it returns the left operand.
+Example
+let name = null;
+let text = "missing";
+let result = name ?? text;
+
+const cars = ["BMW", "Volvo", "Saab", "Ford", "Fiat", "Audi"];
+let text = "";
+for (let i = 0; i < cars.length; i++) {
+  text += cars[i] + "<br>";
+}
+
+output:
+BMW
+Volvo
+Saab
+Ford
+Fiat
+Audi
+
+let i = 5;
+for (i = 0; i < 10; i++) {    //updating i here
+  // some code
+}
+
+// Here i is 10
+
+The do while runs at least once, even if the condition is false from the start.
+This is because the code block is executed before the condition is tested.
+
+for (exp 1; exp 2; exp 3) {
+  // code block to be executed
+}
+atleast one is enough. Others can be optional
+If you omit exp 2, you must provide a break inside the loop.
+Otherwise the loop will never end.
+This will crash your browser.
+
+The break keyword is crucial for preventing a switch "fall-through."
+Without break, the code will continue to execute the next case blocks (and the default block if present) even if their values do not match the expression.
+
+let day = 2;
+switch (day) {
+    case 1:
+        console.log("Monday");
+    case 2:
+        console.log("Tuesday");
+    case 3:
+        console.log("Wednesday");
+    case 4:
+        console.log("Thursday");
+    default:
+        console.log("Invalid day");
+}
+
+o/p:
+Tuesday
+Wednesday
+Thursday
+Invalid day
+
+JavaScript Labels
+A label provides a name for a statement, or a block of statements, allowing statements to be referenced to, for program flow control, particularly in loops.
+Syntax
+A label is an identifier followed by a colon (:).
+labelname: statement;
+A label precedes a statement or a block of code.
+labelname: {
+  statements
+}
+
+Labeled Break
+Syntax
+break labelname;
+The break statement exits a loop or block and transfers the control to the labeled statement.
+The break statement is particularly useful for breaking out of inner or outer loops from nested loops.
+
+let text = "";
+loop1: for (let j = 1; j < 5; j++) {
+  loop2: for (let i = 1; i < 5; i++) {
+    if (i === 3) { break loop1; }
+    text += i;
+   }
+}
+
+o/p:
+12
+
+let text = "";
+
+loop1: for (let j = 1; j < 5; j++) {
+  loop2: for (let i = 1; i < 5; i++) {
+    if (i === 3) { break loop2; }
+    text += i;
+   }
+}
+
+o/p:
+12121212
+
+continue skips that specific part and moves forward.
+
+
+continue labelname
+
+let text = "";
+loop1: for (let j = 1; j < 5; j++) {
+  loop2: for (let i = 1; i < 5; i++) {
+    if (i === 3) { continue loop1; }
+    text += i;
+   }
+}
+
+12121212
+
+let text = "";
+loop1: for (let j = 1; j < 5; j++) {
+  loop2: for (let i = 1; i < 5; i++) {
+    if (i === 3) { continue loop2; }
+    text += i;
+   }
+}
+
+12
+
+Javascript:
+Top to bottom statements get executed
+Single-Threaded
+can also run code asynchronously(js advanced)
+
+
+Jump statements let you change the flow abruptly:
+break - exits a loop or switch
+continue - skips the current loop iteration
+return - exits from a function
+throw - jumps to error handling
+
+let text = "We are the so-called \"Vikings\" from the north.";
+To use double quotes in double quotes.
+let text = "The character \\ is called backslash.";
+inserts backslash in string
+
+let str = "Helloo\b";
+console.log(str);                  //Hello
+
+let str = "Hello\fWorld";
+console.log(str);                //HelloWorld
+Represents a form feed character. It was traditionally used to move to a new page in printers.
+
+let str = "Hello\nWorld";
+console.log(str);
+
+O/p 
+Hello
+World
+
+let str = "Hello\rWorld";
+console.log(str);
+O/p
+World
+Moves the cursor to the beginning of the current line.
+
+let str = "Name\tAge\tCity";
+console.log(str);
+O/p
+Name    Age     City
+
+console.log("Hello\vWorld");
+o/p
+Hello
+     World
+
+Templates are strings enclosed in backticks (`This is a template string`).
+
+Interpolation:
+let price = 10;
+let VAT = 0.25;
+let total = `Total: ${(price * (1 + VAT)).toFixed(2)}`;
+
+String length can be found by: string.length
+
+let text = "HELLO WORLD";
+let char = text.charAt(0);   //H
+let char = text.charCodeAt(0);   //72
+let code = text.codePointAt(0);  //72
+let letter = name.at(-5);   //W (fifth letter from end) 
+let letter = name[2];   //L
+
+Property access on strings are read only
+can use concat() instead of +
+text1.concat(" ", text2);
+
+1. Extracting String Parts
+Three methods:
+- slice(start, end) – Extracts part of a string. Supports negative indexes.(start to end-1)
+- substring(start, end) – Similar to slice, but negative values become 0.
+- substr(start, length) – Extracts based on length. Deprecated.
+
+"Hello".toUpperCase(); // HELLO
+"HELLO".toLowerCase(); // hello
+
+trim() – Removes spaces from both ends.
+trimStart() – Removes spaces from the beginning.
+trimEnd() – Removes spaces from the end.
+
+"5".padStart(4, "0"); // 0005
+"5".padEnd(4, "0");   // 5000
+
+"Hi ".repeat(3); // "Hi Hi Hi "
+
+replace() – Replaces the first match.
+replaceAll() – Replaces all matches.
+
+split() converts a string into an array.
+
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(-12,-6)     //Banana  (-12 to -5)
+
+
+let text = "Hello World";
+
+// 1. indexOf() - First occurrence
+console.log(text.indexOf("o")); 
+// Output: 4
+
+accepts second parameter which is search starting position
+
+// 2. lastIndexOf() - Last occurrence
+console.log(text.lastIndexOf("o")); 
+// Output: 7
+
+indexOf(), and lastIndexOf() return -1
+
+// 3. search() - Search for a value
+console.log(text.search("World")); 
+// Output: 6
+
+console.log(text.search(/World/)); 
+// Output: 6
+
+// 4. match() - Find matching text
+console.log(text.match(/World/)); 
+// Output: ["World"]
+
+// 5. matchAll() - Find all matches
+let str = "cat bat rat";
+console.log([...str.matchAll(/at/g)]);
+// Output: [["at"], ["at"], ["at"]]
+
+// 6. includes() - Check if value exists
+console.log(text.includes("Hello"));  second parameter accepted.
+// Output: true
+
+// 7. startsWith() - Check beginning
+console.log(text.startsWith("Hello")); 
+// Output: true
+
+// 8. endsWith() - Check ending
+console.log(text.endsWith("World")); 
+// Output: true
+
+NaN = Not a number
+Infinity and -Infinity are numbers and they exist here
+
+>>	Signed right shift	Shifts right by pushing copies of the leftmost bit in from the left, and let the rightmost bits fall off
+>>>	Zero fill right shift	Shifts right by pushing zeros in from the left, and let the rightmost bits fall off
+
+let x = 10n;
+let y = 5;
+let z = Number(x) + y;
+for BigInt numbers
